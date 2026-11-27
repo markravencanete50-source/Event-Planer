@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Celebra design tokens: warm ivory paper, deep ink, rose-terracotta accent, soft gold. Light theme only for v0. */
+@theme {
+  --color-paper: #fbf7f1;
+  --color-card: #ffffff;
+  --color-ink: #1f1a17;
+  --color-muted: #6f655d;
+  --color-line: #e8dfd4;
+  --color-rose: #b4533c;
+  --color-rose-dark: #8f3f2c;
+  --color-blush: #f6e4dc;
+  --color-gold: #c39a4e;
+  --color-sage: #6f8467;
+  --color-sage-soft: #e7ede3;
+  --color-danger: #b42318;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --radius-card: 1.25rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { color-scheme: light; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--color-blush); }
+:focus-visible { outline: 2px solid var(--color-rose); outline-offset: 2px; }
