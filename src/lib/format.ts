@@ -32,6 +32,7 @@ export function slugify(s: string) {
     .toLowerCase()
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
+    .replace(/['’]/g, "") // "Ynara's" -> "ynaras", not "ynara-s"
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 40);
